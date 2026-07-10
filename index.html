@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FH3D AR Flashcard — Teste</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 16px 20px;
+      text-align: center;
+      background: #12181f;
+      border-bottom: 1px solid #1f2733;
+    }
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #7ee787;
+    }
+    header p {
+      font-size: 13px;
+      color: #8b949e;
+      margin-top: 4px;
+    }
+    model-viewer {
+      width: 100%;
+      flex: 1;
+      min-height: 60vh;
+      background: radial-gradient(circle at center, #1a2129 0%, #0d1117 100%);
+      --poster-color: transparent;
+    }
+    .ar-button {
+      background-color: #238636;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 4px 14px rgba(35, 134, 54, 0.4);
+    }
+    .ar-button:active { background-color: #1a6e2b; }
+    footer {
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #6e7681;
+      background: #12181f;
+    }
+    .hint {
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      color: #8b949e;
+      background: #12181f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐍 FH3D — Protótipo AR</h1>
+    <p>Aponte a câmera e toque em "Ver em AR"</p>
+  </header>
+
+  <model-viewer
+    src="model.glb"
+    ios-src=""
+    alt="Modelo 3D — Emblema de Cobra Verde FH3D"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    auto-rotate-delay="0"
+    rotation-per-second="20deg"
+    shadow-intensity="1"
+    exposure="1"
+    environment-image="neutral"
+    poster="">
+    <button slot="ar-button" class="ar-button">
+      Ver em Realidade Aumentada
+    </button>
+  </model-viewer>
+
+  <div class="hint">
+    💡 No Android abre direto em AR. No iPhone, é necessário um arquivo .usdz (ainda não incluído neste teste).
+  </div>
+
+  <footer>
+    Protótipo de flashcard AR · FH3D
+  </footer>
+</body>
+</html>
